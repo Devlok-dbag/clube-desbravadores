@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Clube de Desbravadores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-bg">
+        <div class="login-card">
+            <svg class="login-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L95 85 H5 Z" fill="#facc15" stroke="#dc2626" stroke-width="4"/>
+                <path d="M50 18 L82 78 H18 Z" fill="#ffffff"/>
+                <path d="M50 34 L68 68 H32 Z" fill="#1d4ed8"/>
+            </svg>
+            <h1>Clube de Desbravadores</h1>
+            <p class="login-subtitle">Acesso ao Sistema</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="E-mail" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="senha" placeholder="Senha" required>
+                </div>
+                <button type="submit" class="btn-login">➔ ENTRAR</button>
+            </form>
+
+            <div class="login-hint">
+                <strong>Contas de teste:</strong><br>
+                Admin: <code>admin@clube.com</code> / <code>123456</code><br>
+                Liderança: <code>lider@clube.com</code> / <code>123456</code><br>
+                Conselheiro: <code>conselheiro@clube.com</code> / <code>123456</code><br>
+                Pai: <code>pai@email.com</code> / <code>123456</code>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

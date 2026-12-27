@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Clube de Desbravadores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L95 85 H5 Z" fill="#facc15" stroke="#dc2626" stroke-width="4"/>
+                <path d="M50 18 L82 78 H18 Z" fill="#ffffff"/>
+                <path d="M50 34 L68 68 H32 Z" fill="#1d4ed8"/>
+            </svg>
+            <span>Clube de<br>Desbravadores</span>
+        </div>
+        <nav class="sidebar-menu">
+            <button class="nav-item active" data-tab="dashboard" data-title="Painel Administrativo">🏠 Dashboard</button>
+            <button class="nav-item" data-tab="cadastro" data-title="Cadastro de Desbravador">➕ Cadastrar</button>
+            <button class="nav-item" data-tab="lista" data-title="Desbravadores">👥 Desbravadores</button>
+            <button class="nav-item" data-tab="presenca" data-title="Lista de Presença">✅ Presença</button>
+            <button class="nav-item" data-tab="calendario" data-title="Calendário de Atividades">📅 Calendário</button>
+            <button class="nav-item" data-tab="progresso" data-title="Progresso das Classes">📈 Progresso</button>
+            <button class="nav-item" data-tab="avisos" data-title="Avisos">🔔 Avisos</button>
+            <button class="nav-item" data-tab="ranking" data-title="Ranking de Unidades">🏆 Ranking</button>
+            <button class="nav-item" data-tab="documentos" data-title="Controle de Documentos">📄 Documentos</button>
+            <button class="nav-item" data-tab="lideranca" data-title="Liderança">⭐ Liderança</button>
+            <button class="nav-item" data-tab="geral" data-title="Visão Geral da Liderança">📋 Geral</button>
+            <button class="nav-item" data-tab="conselheiros" data-title="Conselheiros">🧭 Conselheiros</button>
+            <button class="nav-item" data-tab="clube" data-title="Configurações do Clube">🏕️ Clube</button>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn-logout">🚪 Sair</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div class="page-title" id="pageTitle">Painel Administrativo</div>
+            <div class="user-info">
+                <span id="userName">Administrador</span>
+                <div class="user-avatar">A</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="page-section active">
+            <h2 class="title">Painel Administrativo</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card bg-navy"><div class="icon">👥</div><div class="value" id="totalDesbravadores">0</div><div class="label">Desbravadores</div></div>
+                <div class="stat-card bg-yellow"><div class="icon">✅</div><div class="value" id="totalPresencas">0</div><div class="label">Presenças Registradas</div></div>
+                <div class="stat-card bg-blue"><div class="icon">📅</div><div class="value" id="totalEventos">0</div><div class="label">Eventos no Calendário</div></div>
+                <div class="stat-card bg-orange"><div class="icon">⚠️</div><div class="value" id="totalAlertas">0</div><div class="label">Alertas Pendentes</div></div>
+            </div>
+            <div class="card"><div class="card-header"><h3>📌 Próximos Eventos</h3></div><div id="dashboardProximosEventos"></div></div>
+            <div class="card"><div class="card-header"><h3>⚠️ Alertas de Documentos</h3></div><div id="dashboardAlertas"></div></div>
+        </section>
+
+        <!-- CADASTRO -->
+        <section id="tab-cadastro" class="page-section">
+            <h2 class="title">Cadastro de Desbravador</h2>
+            <div class="card">
+                <form id="formCadastro">
+                    <h3 class="form-secao">👦 Dados do Desbravador</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nome completo</label><input type="text" id="nome" required></div>
+                        <div class="form-group"><label>Data de nascimento</label><input type="date" id="nascimento" required></div>
+                        <div class="form-group"><label>Classe</label><input type="text" id="classe" placeholder="Ex: Amigo" required></div>
+                        <div class="form-group"><label>Unidade</label><input type="text" id="unidade" placeholder="Ex: Jovens" required></div>
+                    </div>
+                    <h3 class="form-secao">👨‍👩‍👧 Dados do Responsável</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nome do responsável</label><input type="text" id="nomePai" required></div>
+                        <div class="form-group"><label>Telefone (WhatsApp)</label><input type="tel" id="telefonePai" required></div>
+                        <div class="form-group"><label>E-mail de acesso</label><input type="email" id="emailPai" required></div>
+                        <div class="form-group"><label>Senha de acesso</label><input type="password" id="senhaPai" required></div>
+                    </div>
+                    <h3 class="form-secao">📄 Documentos</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Validade da Ficha Médica</label><input type="date" id="validadeFicha"></div>
+                        <div class="form-group"><label>Validade do Seguro</label><input type="date" id="validadeSeguro"></div>
+                    </div>
+                    <button type="submit" class="btn-primary">Salvar Cadastro</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- LISTA -->
+        <section id="tab-lista" class="page-section">
+            <div class="title-row">
+                <h2 class="title">Cadastro de Desbravadores</h2>
+                <button class="btn-primary" onclick="irParaCadastro()">+ Novo Desbravador</button>
+            </div>
+            <div class="card">
+                <div class="filtros">
+                    <input type="text" id="busca" class="search-bar" placeholder="Buscar por nome...">
+                    <select id="filtroUnidade"><option value="">Todas as unidades</option></select>
+                    <select id="filtroClasse"><option value="">Todas as classes</option></select>
+                </div>
+                <table>
+                    <thead><tr><th>Nome</th><th>Unidade</th><th>Classe</th><th>Nascimento</th><th>Responsável</th><th>Status</th><th>Ações</th></tr></thead>
+                    <tbody id="tabelaDesbravadores"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PRESENÇA -->
+        <section id="tab-presenca" class="page-section">
+            <h2 class="title">Lista de Presença</h2>
+            <div class="card">
+                <div class="filtros">
+                    <label>Data da reunião:</label>
+                    <input type="date" id="dataPresenca">
+                    <button id="carregarPresenca" class="btn-primary">Carregar</button>
+                </div>
+                <div id="listaPresenca"></div>
+                <button id="salvarPresenca" class="btn-primary" style="display:none;margin-top:15px;">💾 Salvar Presença</button>
+            </div>
+            <div class="card"><div class="card-header"><h3>📊 Histórico de Presenças</h3></div><div id="historicoPresencas"></div></div>
+        </section>
+
+        <!-- CALENDÁRIO -->
+        <section id="tab-calendario" class="page-section">
+            <h2 class="title">Calendário de Atividades</h2>
+            <div class="card">
+                <div class="calendario-header">
+                    <button id="mesAnterior" class="btn-secondary">◀</button>
+                    <h3 id="mesAtual"></h3>
+                    <button id="proximoMes" class="btn-secondary">▶</button>
+                </div>
+                <div class="calendario" id="calendario"></div>
+                <h3 style="margin-top:20px;">Adicionar evento</h3>
+                <form id="formEvento" class="form-evento">
+                    <input type="date" id="dataEvento" required>
+                    <input type="text" id="tituloEvento" placeholder="Ex: Reunião Regular" required>
+                    <input type="text" id="localEvento" placeholder="Local (opcional)">
+                    <button type="submit" class="btn-primary">Adicionar</button>
+                </form>
+                <div id="listaEventos"></div>
+            </div>
+        </section>
+
+        <!-- PROGRESSO -->
+        <section id="tab-progresso" class="page-section">
+            <h2 class="title">Progresso das Classes</h2>
+            <div class="card">
+                <div class="filtros">
+                    <label>Selecionar desbravador:</label>
+                    <select id="selectDesbravadorProgresso" style="max-width:320px;"></select>
+                </div>
+                <div id="listaProgressoAdmin"></div>
+            </div>
+        </section>
+
+        <!-- AVISOS -->
+        <section id="tab-avisos" class="page-section">
+            <h2 class="title">Avisos para os Pais</h2>
+            <div class="card">
+                <form id="formAviso">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Título do aviso</label><input type="text" id="tituloAviso" required></div>
+                        <div class="form-group"><label>Data</label><input type="date" id="dataAviso" required></div>
+                    </div>
+                    <div class="form-group"><label>Texto do aviso</label><textarea id="textoAviso" rows="4" required></textarea></div>
+                    <button type="submit" class="btn-primary">Publicar Aviso</button>
+                </form>
+            </div>
+            <div class="card"><div id="listaAvisos"></div></div>
+        </section>
+
+        <!-- RANKING -->
+        <section id="tab-ranking" class="page-section">
+            <h2 class="title">Ranking de Unidades</h2>
+            <p class="muted" style="margin-bottom:15px;">Baseado em presenças e progresso do caderno.</p>
+            <div id="rankingUnidades"></div>
+        </section>
+
+        <!-- DOCUMENTOS -->
+        <section id="tab-documentos" class="page-section">
+            <div class="title-row">
+                <h2 class="title">📄 Documentos</h2>
+                <button class="btn-primary" onclick="abrirFormDocumento()">+ Novo Documento</button>
+            </div>
+
+            <div class="card">
+                <div class="filtros">
+                    <input type="text" id="buscaDocumento" class="search-bar" placeholder="Buscar por nome ou desbravador...">
+                    <select id="filtroDocumento">
+                        <option value="todos">Todos os desbravadores</option>
+                        <option value="fichaVencida">Ficha médica vencida</option>
+                        <option value="fichaVencendo">Ficha médica vencendo (30 dias)</option>
+                        <option value="seguroVencido">Seguro vencido</option>
+                        <option value="seguroVencendo">Seguro vencendo (30 dias)</option>
+                    </select>
+                </div>
+                <div id="listaDocumentos"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3>📎 Documentos anexados</h3></div>
+                <div id="listaDocsAnexados"></div>
+            </div>
+
+            <div class="card" id="formDocumentoCard" style="display:none;">
+                <div class="card-header">
+                    <h3 id="formDocumentoTitulo">Adicionar Documento</h3>
+                    <button class="btn-secondary" onclick="fecharFormDocumento()">✖ Fechar</button>
+                </div>
+                <form id="formDocumento">
+                    <input type="hidden" id="documentoId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Desbravador</label>
+                            <select id="docDesbravadorId" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo do documento</label>
+                            <select id="docTipo" required>
+                                <option value="">-- Selecione --</option>
+                                <option value="Ficha Médica">Ficha Médica</option>
+                                <option value="Seguro">Seguro</option>
+                                <option value="Autorização de Imagem">Autorização de Imagem</option>
+                                <option value="RG / Certidão">RG / Certidão</option>
+                                <option value="Foto 3x4">Foto 3x4</option>
+                                <option value="Termo LGPD">Termo LGPD</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Validade (opcional)</label>
+                            <input type="date" id="docValidade">
+                        </div>
+                        <div class="form-group">
+                            <label>Arquivo (PDF ou imagem — máx. 2 MB)</label>
+                            <input type="file" id="docArquivo" accept="application/pdf,image/*">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Ou link do documento (opcional)</label>
+                            <input type="url" id="docLink" placeholder="https://drive.google.com/...">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Observação (opcional)</label>
+                            <input type="text" id="docObs" placeholder="Ex: entregue em mãos, vence em dezembro">
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn-primary">💾 Salvar Documento</button>
+                        <button type="button" class="btn-secondary" onclick="fecharFormDocumento()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- LIDERANÇA -->
+        <section id="tab-lideranca" class="page-section">
+            <div class="title-row">
+                <h2 class="title">⭐ Liderança do Clube</h2>
+                <button class="btn-primary" onclick="abrirFormLideranca()">+ Nova Liderança</button>
+            </div>
+            <div class="card">
+                <div class="filtros">
+                    <input type="text" id="buscaLideranca" class="search-bar" placeholder="Buscar por nome...">
+                    <select id="filtroCargo">
+                        <option value="">Todos os cargos</option>
+                        <option value="Diretor">Diretor</option>
+                        <option value="Diretor Associado">Diretor Associado</option>
+                        <option value="Secretário">Secretário</option>
+                        <option value="Tesoureiro">Tesoureiro</option>
+                        <option value="Capelão">Capelão</option>
+                        <option value="Conselheiro">Conselheiro</option>
+                        <option value="Conselheiro Associado">Conselheiro Associado</option>
+                        <option value="Instrutor de Classe">Instrutor de Classe</option>
+                        <option value="Capitão">Capitão</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <table>
+                    <thead><tr><th>Nome</th><th>Cargo</th><th>Unidade</th><th>Telefone</th><th>E-mail</th><th>Status</th><th>Ações</th></tr></thead>
+                    <tbody id="tabelaLideranca"></tbody>
+                </table>
+            </div>
+            <div class="card" id="formLiderancaCard" style="display:none;">
+                <div class="card-header">
+                    <h3 id="formLiderancaTitulo">Cadastrar Liderança</h3>
+                    <button class="btn-secondary" onclick="fecharFormLideranca()">✖ Fechar</button>
+                </div>
+                <form id="formLideranca">
+                    <input type="hidden" id="liderancaId">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nome completo</label><input type="text" id="liderNome" required></div>
+                        <div class="form-group"><label>Cargo</label>
+                            <select id="liderCargo" required>
+                                <option value="">-- Selecione --</option>
+                                <option value="Diretor">Diretor</option>
+                                <option value="Diretor Associado">Diretor Associado</option>
+                                <option value="Secretário">Secretário</option>
+                                <option value="Tesoureiro">Tesoureiro</option>
+                                <option value="Capelão">Capelão</option>
+                                <option value="Conselheiro">Conselheiro</option>
+                                <option value="Conselheiro Associado">Conselheiro Associado</option>
+                                <option value="Instrutor de Classe">Instrutor de Classe</option>
+                                <option value="Capitão">Capitão</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Unidade (se aplicável)</label><input type="text" id="liderUnidade" placeholder="Ex: Jovens"></div>
+                        <div class="form-group"><label>Telefone</label><input type="tel" id="liderTelefone"></div>
+                        <div class="form-group"><label>E-mail</label><input type="email" id="liderEmail"></div>
+                        <div class="form-group"><label>Data de posse</label><input type="date" id="liderDataPosse"></div>
+                        <div class="form-group"><label>Status</label>
+                            <select id="liderStatus"><option value="Ativo">Ativo</option><option value="Inativo">Inativo</option></select>
+                        </div>
+                        <div class="form-group"><label>Observações</label><input type="text" id="liderObs" placeholder="Opcional"></div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn-primary">💾 Salvar</button>
+                        <button type="button" class="btn-secondary" onclick="fecharFormLideranca()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- GERAL -->
+        <section id="tab-geral" class="page-section">
+            <h2 class="title">📋 Visão Geral da Liderança</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card bg-navy"><div class="icon">⭐</div><div class="value" id="totalLideranca">0</div><div class="label">Total de Líderes</div></div>
+                <div class="stat-card bg-yellow"><div class="icon">✅</div><div class="value" id="totalLiderancaAtivos">0</div><div class="label">Líderes Ativos</div></div>
+                <div class="stat-card bg-blue"><div class="icon">👥</div><div class="value" id="totalUnidadesLider">0</div><div class="label">Unidades com Líder</div></div>
+                <div class="stat-card bg-orange"><div class="icon">📊</div><div class="value" id="totalCargosLider">0</div><div class="label">Cargos Preenchidos</div></div>
+            </div>
+            <div class="card"><div class="card-header"><h3>📊 Distribuição por Cargo</h3></div><div id="distribuicaoCargos"></div></div>
+            <div class="card"><div class="card-header"><h3>👥 Liderança por Unidade</h3></div><div id="liderancaPorUnidade"></div></div>
+            <div class="card"><div class="card-header"><h3>📋 Todas as Lideranças</h3></div><div id="listaGeralLideranca"></div></div>
+        </section>
+
+        <!-- CONSELHEIROS -->
+        <section id="tab-conselheiros" class="page-section">
+            <div class="title-row">
+                <h2 class="title">🧭 Conselheiros</h2>
+                <button class="btn-primary" onclick="abrirFormConselheiro()">+ Novo Conselheiro</button>
+            </div>
+            <div class="card">
+                <div class="filtros">
+                    <input type="text" id="buscaConselheiro" class="search-bar" placeholder="Buscar por nome...">
+                    <select id="filtroUnidadeConselheiro"><option value="">Todas as unidades</option></select>
+                </div>
+                <table>
+                    <thead><tr><th>Nome</th><th>E-mail</th><th>Unidade</th><th>Ações</th></tr></thead>
+                    <tbody id="tabelaConselheiros"></tbody>
+                </table>
+            </div>
+            <div class="card" id="formConselheiroCard" style="display:none;">
+                <div class="card-header">
+                    <h3 id="formConselheiroTitulo">Cadastrar Conselheiro</h3>
+                    <button class="btn-secondary" onclick="fecharFormConselheiro()">✖ Fechar</button>
+                </div>
+                <form id="formConselheiro">
+                    <input type="hidden" id="conselheiroEmailOriginal">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nome completo</label><input type="text" id="consNome" required></div>
+                        <div class="form-group"><label>E-mail de acesso</label><input type="email" id="consEmail" required></div>
+                        <div class="form-group"><label>Senha de acesso</label><input type="password" id="consSenha" required></div>
+                        <div class="form-group"><label>Unidade</label><input type="text" id="consUnidade" placeholder="Ex: Jovens" required></div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn-primary">💾 Salvar</button>
+                        <button type="button" class="btn-secondary" onclick="fecharFormConselheiro()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- CLUBE -->
+        <section id="tab-clube" class="page-section">
+            <h2 class="title">Configurações do Clube</h2>
+            <div class="card">
+                <form id="formClube">
+                    <h3 class="form-secao">🏕️ Identidade do Clube</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nome do clube</label><input type="text" id="clubeNome" required></div>
+                        <div class="form-group"><label>Região / Associação</label><input type="text" id="clubeRegiao"></div>
+                        <div class="form-group"><label>Endereço da sede</label><input type="text" id="clubeEndereco"></div>
+                        <div class="form-group"><label>Telefone</label><input type="tel" id="clubeTelefone"></div>
+                        <div class="form-group"><label>E-mail oficial</label><input type="email" id="clubeEmail"></div>
+                        <div class="form-group"><label>Site (opcional)</label><input type="url" id="clubeSite"></div>
+                        <div class="form-group"><label>URL do Logo</label><input type="url" id="clubeLogo" placeholder="https://..."></div>
+                        <div class="form-group"><label>Cor principal</label><input type="color" id="clubeCor" value="#1b4332"></div>
+                    </div>
+                    <div class="form-group"><label>História / descrição</label><textarea id="clubeHistoria" rows="3"></textarea></div>
+                    <h3 class="form-secao">📄 Documentos Obrigatórios</h3>
+                    <div class="checklist-grid">
+                        <label class="check-item"><input type="checkbox" id="docFichaCadastro" checked> Ficha de Cadastro</label>
+                        <label class="check-item"><input type="checkbox" id="docFichaMedica" checked> Ficha Médica</label>
+                        <label class="check-item"><input type="checkbox" id="docRG"> Cópia do RG / Certidão</label>
+                        <label class="check-item"><input type="checkbox" id="docFoto"> Foto 3x4</label>
+                        <label class="check-item"><input type="checkbox" id="docTermoImagem" checked> Termo de Imagem</label>
+                        <label class="check-item"><input type="checkbox" id="docTermoLgpd" checked> Termo LGPD</label>
+                    </div>
+                    <h3 class="form-secao">⚙️ Operacional e Financeiro</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Dia padrão das reuniões</label>
+                            <select id="clubeDiaReuniao"><option value="">-- Selecione --</option><option value="Domingo">Domingo</option><option value="Sábado">Sábado</option><option value="Sexta">Sexta</option></select>
+                        </div>
+                        <div class="form-group"><label>Horário padrão</label><input type="time" id="clubeHoraReuniao"></div>
+                        <div class="form-group"><label>Mensalidade (R$)</label><input type="number" id="clubeMensalidade" step="0.01" min="0"></div>
+                        <div class="form-group"><label>Chave Pix</label><input type="text" id="clubePix"></div>
+                        <div class="form-group"><label>Seguradora</label><input type="text" id="clubeSeguradora"></div>
+                        <div class="form-group"><label>Validade do seguro</label><input type="date" id="clubeValidadeSeguro"></div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn-primary">💾 Salvar Configurações</button>
+                        <button type="button" id="btnRestaurarClube" class="btn-secondary">🔄 Restaurar Padrão</button>
+                    </div>
+                </form>
+                <div id="previewClube" style="margin-top:25px;"></div>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

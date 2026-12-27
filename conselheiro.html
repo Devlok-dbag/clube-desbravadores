@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Conselheiro - Clube de Desbravadores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="conselheiro">
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L95 85 H5 Z" fill="#facc15" stroke="#dc2626" stroke-width="4"/>
+                <path d="M50 18 L82 78 H18 Z" fill="#ffffff"/>
+                <path d="M50 34 L68 68 H32 Z" fill="#1d4ed8"/>
+            </svg>
+            <span>Clube de<br>Desbravadores</span>
+        </div>
+        <nav class="sidebar-menu">
+            <button class="nav-item active" data-tab="inicio" data-title="Painel do Conselheiro">🏠 Início</button>
+            <button class="nav-item" data-tab="unidade" data-title="Minha Unidade">👥 Minha Unidade</button>
+            <button class="nav-item" data-tab="presenca" data-title="Presença">✅ Presença</button>
+            <button class="nav-item" data-tab="progresso" data-title="Progresso">📖 Progresso</button>
+            <button class="nav-item" data-tab="calendario" data-title="Calendário">📅 Calendário</button>
+            <button class="nav-item" data-tab="avisos" data-title="Avisos">🔔 Avisos</button>
+            <button class="nav-item" data-tab="relatorios" data-title="Relatórios">📊 Relatórios</button>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn-logout">🚪 Sair</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div class="page-title" id="pageTitle">Painel do Conselheiro</div>
+            <div class="user-info">
+                <span id="userName">Conselheiro</span>
+                <div class="user-avatar">C</div>
+            </div>
+        </header>
+
+        <!-- INÍCIO -->
+        <section id="tab-inicio" class="page-section active">
+            <h2 class="title">Painel do Conselheiro</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card bg-navy"><div class="icon">👥</div><div class="value" id="inicioTotalMembros">0</div><div class="label">Desbravadores da Unidade</div></div>
+                <div class="stat-card bg-yellow"><div class="icon">📖</div><div class="value" id="inicioMediaProgresso">0%</div><div class="label">Progresso Médio</div></div>
+                <div class="stat-card bg-blue"><div class="icon">✅</div><div class="value" id="inicioPresencaMedia">0%</div><div class="label">Presença Média</div></div>
+                <div class="stat-card bg-orange"><div class="icon">📅</div><div class="value" id="inicioEventos">0</div><div class="label">Próximos Eventos</div></div>
+            </div>
+            <div class="card"><div class="card-header"><h3>📌 Próximo Evento</h3></div><div id="inicioProximoEvento"></div></div>
+            <div class="card"><div class="card-header"><h3>🏆 Destaque da Unidade</h3></div><div id="inicioDestaqueUnidade"></div></div>
+        </section>
+
+        <!-- MINHA UNIDADE -->
+        <section id="tab-unidade" class="page-section">
+            <h2 class="title">👥 Minha Unidade</h2>
+            <div class="card">
+                <div id="infoUnidade" class="muted" style="margin-bottom:15px;"></div>
+                <table>
+                    <thead><tr><th>Nome</th><th>Classe</th><th>Nascimento</th><th>Progresso</th><th>Presença</th></tr></thead>
+                    <tbody id="tabelaUnidade"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PRESENÇA -->
+        <section id="tab-presenca" class="page-section">
+            <h2 class="title">Lista de Presença</h2>
+            <div class="card">
+                <div class="filtros">
+                    <label>Data da reunião:</label>
+                    <input type="date" id="dataPresenca">
+                    <button id="carregarPresenca" class="btn-primary">Carregar</button>
+                </div>
+                <div id="listaPresenca"></div>
+                <button id="salvarPresenca" class="btn-primary" style="display:none;margin-top:15px;">💾 Salvar Presença</button>
+            </div>
+            <div class="card"><div class="card-header"><h3>📊 Histórico da Unidade</h3></div><div id="historicoPresencas"></div></div>
+        </section>
+
+        <!-- PROGRESSO -->
+        <section id="tab-progresso" class="page-section">
+            <h2 class="title">📖 Progresso do Caderno de Classe</h2>
+            <div class="card">
+                <div class="filtros">
+                    <label>Selecionar desbravador:</label>
+                    <select id="selectDesbravadorProgresso" style="max-width:320px;"></select>
+                </div>
+
+                <div id="progressoBarraWrap" class="progresso-barra-wrap">
+                    <div class="progresso-barra-info">
+                        <span id="progressoNomeClasse">—</span>
+                        <span id="progressoContagem">0/0 (0%)</span>
+                    </div>
+                    <div class="progresso-barra-bg">
+                        <div id="progressoBarraFill" class="progresso-barra-fill" style="width:0%;background:var(--yellow);"></div>
+                    </div>
+                </div>
+
+                <div id="listaProgressoAdmin"></div>
+
+                <div class="btn-row progresso-salvar-btn">
+                    <button type="button" id="salvarProgressoConselheiro" class="btn-primary">💾 Salvar Progresso</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3>📊 Progresso por Classe</h3></div>
+                <div id="resumoProgressoClasse"></div>
+            </div>
+        </section>
+
+        <!-- CALENDÁRIO -->
+        <section id="tab-calendario" class="page-section">
+            <h2 class="title">Calendário de Eventos</h2>
+            <div class="card">
+                <div class="calendario-header">
+                    <button id="mesAnterior" class="btn-secondary">◀</button>
+                    <h3 id="mesAtual"></h3>
+                    <button id="proximoMes" class="btn-secondary">▶</button>
+                </div>
+                <div class="calendario" id="calendario"></div>
+                <div id="listaEventos" style="margin-top:20px;"></div>
+            </div>
+        </section>
+
+        <!-- AVISOS -->
+        <section id="tab-avisos" class="page-section">
+            <h2 class="title">Avisos do Clube</h2>
+            <div class="card"><div id="avisosClube"></div></div>
+        </section>
+
+        <!-- RELATÓRIOS -->
+        <section id="tab-relatorios" class="page-section">
+            <h2 class="title">Relatórios da Unidade</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card bg-navy"><div class="icon">📊</div><div class="value" id="relPresencaMedia">0%</div><div class="label">Presença Média</div></div>
+                <div class="stat-card bg-yellow"><div class="icon">📖</div><div class="value" id="relProgressoMedio">0%</div><div class="label">Progresso Médio</div></div>
+                <div class="stat-card bg-blue"><div class="icon">📅</div><div class="value" id="relTotalReunioes">0</div><div class="label">Reuniões Registradas</div></div>
+                <div class="stat-card bg-orange"><div class="icon">👥</div><div class="value" id="relTotalMembros">0</div><div class="label">Membros na Unidade</div></div>
+            </div>
+            <div class="card"><div class="card-header"><h3>📈 Presença por Desbravador</h3></div><div id="relatorioPresencas"></div></div>
+            <div class="card"><div class="card-header"><h3>📖 Progresso por Desbravador</h3></div><div id="relatorioProgressos"></div></div>
+        </section>
+    </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

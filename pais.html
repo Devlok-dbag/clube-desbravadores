@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel dos Pais - Clube de Desbravadores</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="pais">
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L95 85 H5 Z" fill="#facc15" stroke="#dc2626" stroke-width="4"/>
+                <path d="M50 18 L82 78 H18 Z" fill="#ffffff"/>
+                <path d="M50 34 L68 68 H32 Z" fill="#1d4ed8"/>
+            </svg>
+            <span>Clube de<br>Desbravadores</span>
+        </div>
+        <nav class="sidebar-menu">
+            <button class="nav-item active" data-tab="inicio" data-title="Início">🏠 Início</button>
+            <button class="nav-item" data-tab="desbravador" data-title="Meu Desbravador">👦 Meu Desbravador</button>
+            <button class="nav-item" data-tab="desempenho" data-title="Desempenho">📊 Desempenho</button>
+            <button class="nav-item" data-tab="progresso" data-title="Progresso do Caderno">📖 Progresso</button>
+            <button class="nav-item" data-tab="presencas" data-title="Presenças">✅ Presenças</button>
+            <button class="nav-item" data-tab="calendario" data-title="Calendário">📅 Calendário</button>
+            <button class="nav-item" data-tab="avisos" data-title="Avisos">📢 Avisos</button>
+            <button class="nav-item" data-tab="documentos" data-title="Documentos">📄 Documentos</button>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn-logout">🚪 Sair</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div class="page-title" id="pageTitle">Início</div>
+            <div class="user-info">
+                <span id="userName">Família</span>
+                <div class="user-avatar">F</div>
+            </div>
+        </header>
+
+        <section id="tab-inicio" class="page-section active">
+            <div class="pais-banner">
+                <h2 id="saudacaoPais">Olá, Família!</h2>
+                <p>Acompanhe as atividades e o progresso do seu filho no clube.</p>
+            </div>
+            <h3 style="margin:20px 0 12px;">Meus Filhos</h3>
+            <div class="child-card" id="resumoFilho">
+                <div class="child-avatar">👦</div>
+                <div class="child-info">
+                    <h4 id="resumoFilhoNome">Carregando...</h4>
+                    <p id="resumoFilhoUnidade">Unidade...</p>
+                </div>
+                <button class="btn-primary" onclick="irParaAbaPais('desbravador')">Ver Detalhes</button>
+            </div>
+            <div class="dashboard-grid" style="margin-top:20px;">
+                <div class="stat-card bg-navy"><div class="icon">📖</div><div class="value" id="inicioProgresso">0%</div><div class="label">Caderno de Classe</div></div>
+                <div class="stat-card bg-yellow"><div class="icon">✅</div><div class="value" id="inicioPresencas">0</div><div class="label">Presenças</div></div>
+                <div class="stat-card bg-blue"><div class="icon">📅</div><div class="value" id="inicioEventos">0</div><div class="label">Próximas Reuniões</div></div>
+                <div class="stat-card bg-orange"><div class="icon">📢</div><div class="value" id="inicioAvisos">0</div><div class="label">Avisos</div></div>
+            </div>
+            <div class="card"><div class="card-header"><h3>📌 Próxima Reunião</h3></div><div id="inicioProximaReuniao"></div></div>
+            <div class="card"><div class="card-header"><h3>📢 Último Aviso</h3></div><div id="inicioUltimoAviso"></div></div>
+        </section>
+
+        <section id="tab-desbravador" class="page-section">
+            <h2 class="title">Meu Desbravador</h2>
+            <div class="card"><div id="infoDesbravador"></div></div>
+        </section>
+
+        <section id="tab-desempenho" class="page-section">
+            <h2 class="title">Desempenho Geral</h2>
+            <div class="card">
+                <div class="graficos-grid">
+                    <div><p class="grafico-titulo">Progresso do Caderno</p><canvas id="graficoProgresso" height="200"></canvas></div>
+                    <div><p class="grafico-titulo">Presenças vs Faltas</p><canvas id="graficoPresenca" height="200"></canvas></div>
+                </div>
+                <div style="margin-top:25px;"><p class="grafico-titulo">Evolução Mensal de Presenças</p><canvas id="graficoEvolucao" height="120"></canvas></div>
+            </div>
+        </section>
+
+        <section id="tab-progresso" class="page-section">
+            <h2 class="title">Progresso do Caderno de Classe</h2>
+            <div class="card"><div id="progressoClasse"></div></div>
+        </section>
+
+        <section id="tab-presencas" class="page-section">
+            <h2 class="title">Presenças Registradas</h2>
+            <div class="card"><div id="presencasPai"></div></div>
+        </section>
+
+        <section id="tab-calendario" class="page-section">
+            <h2 class="title">Próximas Reuniões</h2>
+            <div class="card"><div id="calendarioPai"></div></div>
+        </section>
+
+        <section id="tab-avisos" class="page-section">
+            <h2 class="title">Avisos do Clube</h2>
+            <div class="card"><div id="avisosPai"></div></div>
+        </section>
+
+        <section id="tab-documentos" class="page-section">
+            <h2 class="title">Meus Documentos</h2>
+            <div class="card"><div id="documentosPai"></div></div>
+        </section>
+    </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

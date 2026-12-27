@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da Liderança - Clube de Desbravadores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="lideranca">
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L95 85 H5 Z" fill="#facc15" stroke="#dc2626" stroke-width="4"/>
+                <path d="M50 18 L82 78 H18 Z" fill="#ffffff"/>
+                <path d="M50 34 L68 68 H32 Z" fill="#1d4ed8"/>
+            </svg>
+            <span>Clube de<br>Desbravadores</span>
+        </div>
+        <nav class="sidebar-menu">
+            <button class="nav-item active" data-tab="inicio" data-title="Painel da Liderança">🏠 Início</button>
+            <button class="nav-item" data-tab="progresso" data-title="Progresso dos Desbravadores">📖 Progresso</button>
+            <button class="nav-item" data-tab="calendario" data-title="Calendário de Eventos">📅 Calendário</button>
+            <button class="nav-item" data-tab="avisos" data-title="Publicar Avisos">📢 Avisos</button>
+            <button class="nav-item" data-tab="relatorios" data-title="Relatórios">📊 Relatórios</button>
+            <button class="nav-item" data-tab="ranking" data-title="Ranking de Unidades">🏆 Ranking</button>
+            <button class="nav-item" data-tab="avisos-clube" data-title="Avisos do Clube">🔔 Avisos do Clube</button>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn-logout">🚪 Sair</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div class="page-title" id="pageTitle">Painel da Liderança</div>
+            <div class="user-info">
+                <span id="userName">Liderança</span>
+                <div class="user-avatar">L</div>
+            </div>
+        </header>
+
+        <section id="tab-inicio" class="page-section active">
+            <h2 class="title">Painel da Liderança</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card bg-navy"><div class="icon">👥</div><div class="value" id="inicioTotalDesb">0</div><div class="label">Desbravadores</div></div>
+                <div class="stat-card bg-yellow"><div class="icon">📖</div><div class="value" id="inicioMediaProgresso">0%</div><div class="label">Progresso Médio</div></div>
+                <div class="stat-card bg-blue"><div class="icon">📅</div><div class="value" id="inicioEventos">0</div><div class="label">Próximos Eventos</div></div>
+                <div class="stat-card bg-orange"><div class="icon">📢</div><div class="value" id="inicioAvisos">0</div><div class="label">Avisos Publicados</div></div>
+            </div>
+            <div class="card"><div class="card-header"><h3>📌 Próximo Evento</h3></div><div id="inicioProximoEvento"></div></div>
+            <div class="card"><div class="card-header"><h3>📊 Unidade em Destaque</h3></div><div id="inicioDestaque"></div></div>
+        </section>
+
+        <section id="tab-progresso" class="page-section">
+            <h2 class="title">Progresso dos Desbravadores</h2>
+            <div class="card">
+                <div class="filtros"><label>Selecionar desbravador:</label><select id="selectDesbravadorProgresso" style="max-width:320px;"></select></div>
+                <div id="listaProgressoAdmin"></div>
+            </div>
+            <div class="card"><div class="card-header"><h3>📊 Resumo de Progresso por Classe</h3></div><div id="resumoProgressoClasse"></div></div>
+        </section>
+
+        <section id="tab-calendario" class="page-section">
+            <h2 class="title">Calendário de Eventos</h2>
+            <div class="card">
+                <div class="calendario-header">
+                    <button id="mesAnterior" class="btn-secondary">◀</button>
+                    <h3 id="mesAtual"></h3>
+                    <button id="proximoMes" class="btn-secondary">▶</button>
+                </div>
+                <div class="calendario" id="calendario"></div>
+                <div id="listaEventos" style="margin-top:20px;"></div>
+            </div>
+        </section>
+
+        <section id="tab-avisos" class="page-section">
+            <h2 class="title">Publicar Avisos</h2>
+            <div class="card">
+                <form id="formAviso">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Título do aviso</label><input type="text" id="tituloAviso" required></div>
+                        <div class="form-group"><label>Data</label><input type="date" id="dataAviso" required></div>
+                    </div>
+                    <div class="form-group"><label>Texto do aviso</label><textarea id="textoAviso" rows="4" required></textarea></div>
+                    <button type="submit" class="btn-primary">Publicar Aviso</button>
+                </form>
+            </div>
+            <div class="card"><div class="card-header"><h3>📢 Avisos Publicados</h3></div><div id="listaAvisos"></div></div>
+        </section>
+
+        <section id="tab-relatorios" class="page-section">
+            <h2 class="title">Relatórios</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card bg-navy"><div class="icon">📊</div><div class="value" id="relPresencaGeral">0%</div><div class="label">Presença Geral</div></div>
+                <div class="stat-card bg-yellow"><div class="icon">📖</div><div class="value" id="relProgressoGeral">0%</div><div class="label">Progresso Geral</div></div>
+                <div class="stat-card bg-blue"><div class="icon">📅</div><div class="value" id="relTotalReunioes">0</div><div class="label">Reuniões Registradas</div></div>
+                <div class="stat-card bg-orange"><div class="icon">🏆</div><div class="value" id="relMelhorClasse">-</div><div class="label">Classe Destaque</div></div>
+            </div>
+            <div class="card"><div class="card-header"><h3>📈 Presença por Desbravador</h3></div><div id="relatorioPresencas"></div></div>
+            <div class="card"><div class="card-header"><h3>📖 Progresso por Desbravador</h3></div><div id="relatorioProgressos"></div></div>
+        </section>
+
+        <section id="tab-ranking" class="page-section">
+            <h2 class="title">Ranking de Unidades</h2>
+            <p class="muted" style="margin-bottom:15px;">Baseado em presenças e progresso do caderno.</p>
+            <div id="rankingUnidades"></div>
+        </section>
+
+        <section id="tab-avisos-clube" class="page-section">
+            <h2 class="title">Avisos do Clube</h2>
+            <div class="card"><div id="avisosClube"></div></div>
+        </section>
+    </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
